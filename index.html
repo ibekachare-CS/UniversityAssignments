@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urafiki Secondary School</title>
+<style>
+  :root {
+    --khaki-dark: #6b5b3e;
+    --khaki: #8c7853;
+    --khaki-light: #efeae0;
+    --white: #ffffff;
+    --ink: #222222;
+    --border: #c9bfa9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--khaki-light);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; background: var(--white); border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+
+  header {
+    background: var(--white);
+    border-top: 6px solid var(--khaki-dark);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  header h1 { font-family: Georgia, serif; font-size: 1.9rem; color: var(--khaki-dark); letter-spacing: 0.3px; }
+  header p { font-size: 0.9rem; color: #555; }
+  nav {
+    background: var(--khaki-dark);
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 2rem;
+  }
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  nav a:hover { background: var(--khaki); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 2.3fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+  section { margin-bottom: 1.8rem; }
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    color: var(--khaki-dark);
+    border-bottom: 2px solid var(--khaki);
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .streams { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .box {
+    border: 1px solid var(--border);
+    background: #faf8f3;
+    padding: 1rem;
+  }
+  .box h3 { font-size: 1rem; color: var(--khaki-dark); margin-bottom: 0.3rem; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+  .img-card {
+    border: 1px solid var(--border);
+    background: #faf8f3;
+    padding: 0.4rem;
+  }
+  .img-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+  }
+  .img-card span {
+    display: block;
+    font-size: 0.82rem;
+    color: #5a503f;
+    text-align: center;
+    padding-top: 0.4rem;
+  }
+
+  aside .panel {
+    border: 1px solid var(--border);
+    background: #faf8f3;
+    padding: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  aside h2 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+  .btn {
+    display: block;
+    text-align: center;
+    background: var(--khaki-dark);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid var(--khaki-dark);
+  }
+  .btn:hover { background: var(--white); color: var(--khaki-dark); }
+  .facts { list-style: none; font-size: 0.9rem; }
+  .facts li { padding: 0.45rem 0; border-bottom: 1px solid #dfd8c8; display: flex; justify-content: space-between; gap: 0.5rem; }
+  .facts li:last-child { border-bottom: none; }
+  .facts strong { color: var(--khaki-dark); }
+
+  footer {
+    background: var(--khaki-dark);
+    color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 780px) {
+    .layout, .streams, .gallery { grid-template-columns: 1fr; }
+    nav { flex-wrap: wrap; padding: 0; }
+  }
+  @media (min-width: 1000px) {
+    .wrap { max-width: 1100px; }
+    .layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 2.5rem; padding: 2rem 2.5rem; }
+    header, footer { padding-left: 2.5rem; padding-right: 2.5rem; }
+    nav { position: sticky; top: 0; z-index: 10; padding: 0; }
+    nav a { flex: 1 0 auto; text-align: center; padding: 0.7rem 0.7rem; white-space: nowrap; }
+    nav a:last-child { border-right: none; }
+    aside { position: sticky; top: 4rem; align-self: start; }
+    section { scroll-margin-top: 4rem; }
+    #departments .streams { grid-template-columns: repeat(3, 1fr); }
+    #administration .streams { grid-template-columns: repeat(4, 1fr); }
+    .img-card img { height: 200px; }
+  }
+  @media (min-width: 1000px) and (max-height: 700px) {
+    aside { position: static; }
+  }
+  /* BACKGROUND (blurred) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20px;
+    z-index: -1;
+    background: url("images/emblem.webp") center / cover no-repeat;
+    filter: blur(8px);
+  }
+  /* EMBLEM in the heading */
+  .brand { display: flex; align-items: center; gap: 1rem; }
+  .brand img { width: 80px; height: 80px; object-fit: contain; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="images/emblem.webp" alt="School emblem">
+      <div>
+      <h1>Urafiki Secondary School</h1>
+      <p>Government O-Level Secondary School &bull; Form 1 – Form 4 &bull; Ubungo, Dar es Salaam</p>
+      </div>
+    </div>
+    <p><em>NECTA Reg. No: <strong>S5519</strong></em></p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#departments">Departments</a>
+    <a href="#admissions">Admissions</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.necta.go.tz">NECTA</a>
+    <a href="https://www.moe.go.tz">Wizara ya Elimu</a>
+    <a href="https://www.tamisemi.go.tz">TAMISEMI</a>
+    <a href="https://onlinesys.necta.go.tz/results/2025/csee/results/s5519.htm">CSEE Results (S5519)</a>
+  </nav>
+
+  <div class="layout">
+    <main>
+      <section id="about">
+        <h2>About the School</h2>
+        <p>Urafiki Secondary School (Shule ya Sekondari Urafiki) is a government O-Level secondary school located in Ubungo, Dar es Salaam, Tanzania, near the Kinesi area. Offering Form 1 to Form 4 under the Tanzanian curriculum, learners follow a common curriculum in Form 1 and 2 before choosing either the Arts or Science stream in Form 3 and sitting the CSEE (NECTA) in Form 4.</p>
+      </section>
+
+      <section id="mission">
+        <h2>Mission &amp; Vision</h2>
+        <div class="streams">
+          <div class="box">
+            <h3>Our Mission</h3>
+            <p>To provide quality secondary education that builds knowledge, discipline and responsibility in every student.</p>
+          </div>
+          <div class="box">
+            <h3>Our Vision</h3>
+            <p>To be a school that prepares confident, capable young people to serve their community and nation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="academics">
+        <h2>Academics: Arts &amp; Sciences (Form 3 &amp; 4)</h2>
+        <div class="streams">
+          <div class="box">
+            <h3>Science Stream</h3>
+            <p>Physics, Chemistry, Biology, Mathematics, Kiswahili, English, Civics.</p>
+          </div>
+          <div class="box">
+            <h3>Arts Stream</h3>
+            <p>History, Geography, Kiswahili, English, Civics, Bookkeeping/Commerce (optional).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="departments">
+        <h2>Departments</h2>
+        <div class="streams">
+          <div class="box">
+            <h3>Mathematics</h3>
+            <p>Mathematics for Form 1 to Form 4.</p>
+          </div>
+          <div class="box">
+            <h3>Science</h3>
+            <p>Physics, Chemistry and Biology.</p>
+          </div>
+          <div class="box">
+            <h3>Languages</h3>
+            <p>Kiswahili and English.</p>
+          </div>
+          <div class="box">
+            <h3>Humanities</h3>
+            <p>History, Geography and Civics.</p>
+          </div>
+          <div class="box">
+            <h3>Business Studies</h3>
+            <p>Bookkeeping and Commerce.</p>
+          </div>
+          <div class="box">
+            <h3>Guidance &amp; Counselling</h3>
+            <p>Support for students on studies, personal matters and career choices.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="administration">
+        <h2>Administration</h2>
+        <p style="font-size:0.8rem; color:#666; margin-bottom:0.6rem;"></p>
+        <div class="streams">
+          <div class="box">
+            <h3>Head of School</h3>
+            <p>Mr. Juma Mfano (sample)</p>
+          </div>
+          <div class="box">
+            <h3>Second Master / Mistress</h3>
+            <p>Ms. Neema Sampuli (sample)</p>
+          </div>
+          <div class="box">
+            <h3>Academic Master / Mistress</h3>
+            <p>Mr. Baraka Majaribio (sample)</p>
+          </div>
+          <div class="box">
+            <h3>Discipline Master / Mistress</h3>
+            <p>Ms. Rehema Kielelezo (sample)</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="admissions">
+        <h2>Admissions</h2>
+        <ul style="padding-left:1.2rem;">
+          <li><strong>Form 1:</strong> students are selected and placed by the government after the Primary School Leaving Examination (PSLE).</li>
+          <li><strong>Transfers:</strong> requests follow the official TAMISEMI transfer procedure. Contact the school office for guidance.</li>
+          <li><strong>Fees:</strong> government secondary education is fee-free. Parents and guardians provide items such as uniform and learning materials.</li>
+        </ul>
+      </section>
+
+      <section id="calendar">
+        <h2>School Calendar</h2>
+        <ul style="padding-left:1.2rem;">
+          <li><strong>First term:</strong> January to June</li>
+          <li><strong>Second term:</strong> July to December</li>
+          <li><strong>CSEE (Form 4):</strong> Usually in November</li>
+        </ul>
+      </section>
+
+      <section id="student-life">
+        <h2>Student Life</h2>
+        <div class="streams">
+          <div class="box">
+            <h3>Sports</h3>
+            <p>Football, netball and athletics.</p>
+          </div>
+          <div class="box">
+            <h3>Clubs</h3>
+            <p>Debate, environment and subject clubs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="rules">
+        <h2>School Rules</h2>
+        <ul style="padding-left:1.2rem;">
+          <li>Attend school every day and arrive on time.</li>
+          <li>Wear the full, clean school uniform.</li>
+          <li>Respect teachers, staff and fellow students.</li>
+          <li>Take care of school property and keep the environment clean.</li>
+          <li>Mobile phones are not allowed at school.</li>
+        </ul>
+      </section>
+
+      <section id="news">
+        <h2>News &amp; Announcements</h2>
+        <p style="font-size:0.8rem; color:#666; margin-bottom:0.6rem;"></p>
+        <ul style="padding-left:1.2rem;">
+          <li>12 January 2027 &ndash; School opens for the first term. Students should report in full uniform.</li>
+          <li>5 February 2027 &ndash; Parents&rsquo; meeting in the school hall at 9:00 AM.</li>
+        </ul>
+      </section>
+
+      <section id="gallery">
+        <h2>Campus Gallery</h2>
+        <div class="gallery">
+          <div class="img-card">
+            <img src="images/students_class.jpg" alt="Students in class in Tanzania">
+            <span>Students in Class</span>
+          </div>
+          <div class="img-card">
+            <img src="images/ovah_girls.jpg" alt="Girls during Ovah seminar">
+            <span>Girls in Ovah seminar</span>
+          </div>
+          <div class="img-card">
+            <img src="images/graduation.jpg" alt="Students during graduation ceremony">
+            <span>Graduation ceremony</span>
+          </div>
+        </div>
+        <p style="font-size:0.78rem; color:#666; margin-top:0.5rem;"></p>
+      </section>
+    </main>
+
+    <aside>
+      <div class="panel">
+        <h2>NECTA Results (S5519)</h2>
+        <p style="font-size:0.88rem;margin-bottom:0.8rem;">Check official Form 4 (CSEE) examination results for Urafiki Secondary School.</p>
+        <a class="btn" href="https://onlinesys.necta.go.tz/results/2025/csee/results/s5519.htm">View CSEE Results</a>
+      </div>
+
+      <div class="panel">
+        <h2>School Snapshot</h2>
+        <ul class="facts">
+          <li><span>Levels</span><strong>Form 1 – 4</strong></li>
+          <li><span>Exam</span><strong>CSEE (NECTA)</strong></li>
+          <li><span>Uniform</span><strong>Khaki &amp; White</strong></li>
+          <li><span>Ward / District</span><strong>Ubungo, DSM</strong></li>
+        </ul>
+      </div>
+
+      <div class="panel" id="contact">
+        <h2>Contact</h2>
+        <p style="font-size:0.9rem;">
+          Ubungo, Dar es Salaam, Tanzania<br>
+          Phone: +255 716 195 794<br>
+          Email: Urafikiss2016@gmail.com
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>&copy; 2026 Urafiki Secondary School</span>
+    <span>Ubungo, Dar es Salaam, Tanzania</span>
+  </footer>
+</div>
+</body>
+</html>
