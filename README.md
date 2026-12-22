@@ -2,7 +2,7 @@
 
 This is a basic website for Urafiki Secondary School which is a government school offering O-Level education in Ubungo, Dar es Salaam, Tanzania. The website was designed as a student project for Organisation and Project Management course.
 
-**Live Website:** https://YOUR-USERNAME.github.io/YOUR-REPO/
+**Live Website:** https://ibekachare-cs.github.io/UniversityAssignments/
 
 > Note that this is a student project and not an official website for the school. Names of staff members and announcements are fictitious content.
 
@@ -24,7 +24,7 @@ This is a basic website for Urafiki Secondary School which is a government schoo
 
 ## Project Schedule
 
-This project will be carried out between 16th and 23rd December 2026. [Gantt chart is available here](docs/gantt-chart.pdf).
+This project will be carried out between 16th and 23rd December 2026. [Gantt chart is available here](Gant Chart.pdf).
 
 | Phase               | Start    | End      | Duration   | Status    |
 |---------------------|----------|----------|------------|-----------|
