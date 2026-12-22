@@ -39,7 +39,7 @@ This project will be carried out between 16th and 23rd December 2026. [Gantt cha
 ```
 index.html            Website Page
 images/               Images and Emblem
-docs/gantt-chart.pdf  Project Schedule
+gantt-chart.pdf  Project Schedule
 README.md             Project Overview
 ```
 
