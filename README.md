@@ -24,7 +24,7 @@ This is a basic website for Urafiki Secondary School which is a government schoo
 
 ## Project Schedule
 
-This project will be carried out between 16th and 23rd December 2026. [Gantt chart is available here](gantt-chart.pdf).
+This project will be carried out between 16th and 23rd December 2026. [Gantt chart, Project plan and Estimated budget information are available here](project_info.pdf).
 
 | Phase               | Start    | End      | Duration   | Status    |
 |---------------------|----------|----------|------------|-----------|
@@ -39,7 +39,7 @@ This project will be carried out between 16th and 23rd December 2026. [Gantt cha
 ```
 index.html            Website Page
 images/               Images and Emblem
-gantt-chart.pdf  Project Schedule
+project_info.pdf  Project Schedule
 README.md             Project Overview
 ```
 
