@@ -32,7 +32,7 @@ This project will be carried out between 16th and 23rd December 2026. [Gantt cha
 | Website design       | 17/12/2026 | 18/12/2026 | 2 days    | Completed |
 | Coding              | 19/12/2026 | 21/12/2026 | 3 days    | Completed |
 | Hosting and Deployment  | 22/12/2026 | 22/12/2026 | 1 day     | Completed |
-| Project Closure     | 23/12/2026 | 23/12/2026 | 1 day     | Ongoing   |
+| Project Closure     | 23/12/2026 | 23/12/2026 | 1 day     | Completed   |
 
 ## Project Structure
 
